@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="winter-mail" content="art">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christmas Nocturne · 冬夜序曲 — A Living Painting by L</title>
+<meta name="description" content="一幅可以走进的冬夜油画。沿星光在雪地里漫步，听风，点亮圣诞树。A Living Painting by L">
+<meta property="og:title" content="Christmas Nocturne · 冬夜序曲">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A snowfall, just for you. 沿星光走进一场雪，亲手点亮冬夜。A Living Painting by L">
+<meta property="og:url" content="https://christmas-nocturne.github.io/p8c1-preview/">
+<meta property="og:image" content="https://christmas-nocturne.github.io/p8c1-preview/winter.jpg">
+<meta property="og:image:alt" content="冬夜序曲 · 雪中的圣诞广场">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="/p8c1-preview/assets/index.js"></script>
+  <link rel="stylesheet" crossorigin href="/p8c1-preview/assets/index.css">
+</head>
+<body class="opening">
+<p id="soundNotice" role="status" hidden></p>
+<div id="veil"></div><div id="splice" hidden></div>
+<div id="loading" role="status">点亮冬夜…</div>
+<section id="title">
+ <div class="language" role="group" aria-label="中文 / English"></div>
+ <h1>Christmas <i>Nocturne</i></h1>
+ <p id="subtitle">冬夜序曲</p>
+ <p id="openingLine">一场为你而下的雪。</p>
+ <button id="enter" disabled>进入冬夜</button>
+ <div id="arrivals" role="group" aria-label="其他体验与声音">
+  <button id="byFoot" disabled>自由探索</button>
+  <button id="byFilm" disabled>电影漫游</button>
+  <button id="withSound" disabled aria-pressed="true" aria-label="进入时播放音乐">♪ 声音开</button>
+ </div>
+</section>
+<div id="tools">
+ <header><div>Christmas <i>Nocturne</i></div><span id="where">冬夜序曲　·　L</span></header>
+ <nav>
+  <button id="style" title="切换画境 B 与光影 A" aria-pressed="true">画境 B</button>
+  <button id="sound" aria-pressed="false" title="音乐与环境声">♪ 静音</button>
+  <button id="book" aria-label="冬夜指南与操作演示">指南</button>
+  <button id="more" aria-label="冬夜设置">设置</button>
+ </nav>
+ <footer><button id="map">漫游</button><button id="light" aria-pressed="false">点亮</button><button id="zoom" aria-pressed="false">近看</button><button id="photo">摄影</button><button id="album">圣诞袜 0/5</button></footer>
+ <small>By L</small><aside id="hint">拖动环绕　·　WASD 漫步</aside>
+ <button id="way" hidden aria-label="取消引路"><span></span>　取消引路</button>
+ <div id="guides"><button id="align" hidden>归中</button><button id="again" hidden>再看雪橇</button><button id="interact" hidden></button><button id="next" hidden></button></div>
+ <div id="lesson" role="status" hidden></div>
+ <button id="quick" aria-label="摇杆快走" aria-pressed="false">快走</button>
+ <button id="pad" aria-label="按住摇杆漫步"><b></b></button>
+</div>
+<section id="coach" hidden aria-label="初见冬夜">
+ <span id="cueMark" aria-hidden="true"></span>
+ <div role="status"><strong id="cueTitle"></strong><span id="cueLine"></span></div>
+ <button id="nearby" hidden>为我引路</button><button id="quiet" hidden>保持安静</button>
+ <button id="finishGuide" aria-label="跳过引导">跳过</button>
+</section>
+<div id="stargaze" hidden role="status"></div>
+<div id="film" hidden><button id="skip">跳过</button><button id="exit">退出</button></div>
+<div id="postcards" role="group" aria-label="推荐机位" hidden></div>
+<div id="lingerTools" hidden><button id="saveSky">存高清</button><button id="veilSky">隐藏界面</button><button id="backSky">返回冬夜</button></div>
+<div id="camera" hidden><button id="spots" aria-expanded="false">机位</button><button id="still">存高清</button><button id="hide">隐藏界面</button><button id="tour">电影</button><button id="leave">返回</button></div>
+<div id="toast" role="status" hidden></div>
+<section id="note" hidden aria-live="polite">
+ <em></em><h2></h2><p></p>
+ <button id="mailAction" hidden>打开信箱</button> <button id="detail" hidden>细看</button> <button id="reply" hidden>写祝福</button><button id="dismiss">收起</button>
+</section>
+<dialog id="menu" aria-labelledby="heading">
+ <button id="back" aria-label="关闭">×</button>
+ <em id="sub"></em><h2 id="heading"></h2>
+ <section id="travel" hidden>
+  <div id="paths">
+   <button id="journey">旅程 <span>跟随引导</span></button>
+   <button id="walk">探索 <span>自由行走</span></button>
+   <button id="cinema">电影 <span>自动观赏</span></button>
+  </div>
+  <div id="places"></div>
+  <p>点地点让星屑为你引路，推摇杆或按 WASD 走。摄影可直接抵达机位。</p>
+  <div class="itinerary"><button id="atFir">树下礼盒</button><button id="atPost">木屋信箱</button><button id="atGlass">玻璃信笺</button></div>
+  <button id="guide">给我线索</button> <button id="home">回广场</button>
+ </section>
+ <section id="options" hidden>
+  <div class="language" role="group" aria-label="中文 / English"></div>
+  <div class="buttons"><button id="sky" aria-pressed="true">极光</button><button id="snow" aria-pressed="true">落雪</button><button id="reduce" aria-pressed="false">减少动态</button></div>
+  <div class="buttons"><button id="reverseX" aria-pressed="false">反向横拖</button><button id="reverseY" aria-pressed="false">反向竖拖</button></div>
+  <label>观察灵敏度<input id="sensitivity" type="range" min="45" max="175" value="100"></label>
+  <div class="buttons"><button id="quality">画质 · 自动</button><button id="lite">轻量欣赏</button></div>
+  <label>音乐与环境声 <input type="range" id="volume" min="0" max="100" value="42"></label>
+  <button id="music">开启声音</button> <button id="carol" aria-pressed="true">圣诞树音乐 · 开</button> <button id="letter">写玻璃信笺</button>
+  <button id="helpBook">冬夜漫游指南</button>
+  <button id="broadcastLink">L 的公开信</button> 
+  <p id="soundStatus" role="status">打开声音，点亮圣诞树，听一支冬夜的曲子。</p><p>轻触星星、挂饰或礼物。H 隐藏界面，Esc 返回。摄影模式可以反复播放漫游。</p>
+  <p class="credits">Music by Scott Buckley · <a href="https://www.scottbuckley.com.au/" rel="noreferrer">www.scottbuckley.com.au</a><br>Kevin MacLeod · incompetech.com<br>授权节选与混音　<a href="/p8c1-preview/credits.html">曲目及许可 CC BY 4.0 ↗</a></p><button id="returnTitle">回到序幕</button>
+ </section>
+ <section id="handbook" hidden>
+  <button id="practice">✧　跟着做一遍</button>
+  <div class="lessonRows">
+   <div><b id="moveMark">WASD</b><span id="moveLine"></span></div>
+   <div><b id="lookMark">拖动</b><span id="lookLine"></span></div>
+   <div><b id="pickMark">E</b><span id="pickLine"></span></div>
+   <div><b>漫游</b><span>选地点后自己沿星屑走。可随时点「取消引路」或换个去处。</span></div>
+  </div>
+  <details><summary>去哪里看看</summary>
+  <p>先在广场点亮树灯，再向林间走走。靠近圣诞袜可以收藏，点「圣诞袜」重读或找线索。</p>
+  <p>到月光山丘走近望远镜，拖动观星。双指或滚轮调焦，点「归中」回到原位。</p></details>
+  <details><summary>灯光与声音</summary><p>「点亮」让灯光爬上枝头。右上角的音符开关声音，设置里还可单独关闭树下的音乐，留下风声和偶尔响起的乐曲。</p></details>
+  <details><summary>收信、寄信和分享</summary>
+  <h3>雪中来信</h3><p>绿色礼盒里是 L 写给大家的公开信。木屋信箱暂未开放在线寄信。</p><h3>玻璃信笺</h3><p>在树上的玻璃信封或设置中写祝福，复制明文链接给朋友。它不会寄到信箱，拿到链接的人都能读。</p>
+  </details><details><summary>摄影与画质</summary>
+  <p>「摄影 → 机位」可停在推荐构图，拖动微调。隐藏界面后直接截屏，轻触画面恢复按钮。「存高清」另存 PNG。在设置可调画质，关闭飘雪或减少动态。</p>
+  </details><button id="helpReturn">冬夜设置</button>
+ </section>
+ <section id="collection" hidden>
+  <div id="list"></div><p id="clue"></p>
+  <button id="help">为我引路</button> <button id="reset">重置进度</button>
+ </section>
+ <section id="compose" hidden>
+  <label>写给<input id="to" maxlength="24" autocomplete="off"></label>
+  <label>此刻想说的话<textarea id="message" rows="3" maxlength="96" autocomplete="off"></textarea></label>
+  <label>你的署名<input id="from" maxlength="24" autocomplete="off"></label>
+  <div class="buttons"><button id="read">捧起信笺</button><button id="copy">复制祝福链接</button><button id="default">恢复默认</button></div>
+  <p>链接不寄给 L。编码不加密，持有者可读、改写或转发，发出后无法撤回。请勿填写隐私。</p>
+  <output id="copied" aria-live="polite"></output><input id="address" aria-label="手动复制祝福链接" readonly hidden>
+ </section>
+</dialog>
+<dialog id="mail" aria-label="冬夜来信">
+ <button id="fold" aria-label="收起信件">×</button>
+ <div class="language" role="group" aria-label="中文 / English"></div>
+ <div class="mailEyebrow">Letters in the Snow</div>
+ <section id="personalView" hidden>
+  <div class="wax" aria-hidden="true">
+   <svg viewBox="0 0 80 83" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="rim" x2=".36" y2="1"><stop stop-color="#ed9777"/><stop offset=".23" stop-color="#a53d37"/><stop offset=".73" stop-color="#7c1e28"/><stop offset="1" stop-color="#591320"/></linearGradient>
+     <linearGradient id="lac" x2=".66" y2="1"><stop stop-color="#631527"/><stop offset=".45" stop-color="#982637"/><stop offset=".85" stop-color="#ad3b3a"/><stop offset="1" stop-color="#cd6651"/></linearGradient>
+    </defs>
+    <path fill="url(#rim)" stroke="#761829" d="M35 5Q45 1 54 7T68 20Q78 26 75 40T68 58Q64 70 54 71Q41 80 33 75Q21 75 15 65Q5 60 7 50Q0 42 7 31Q7 20 18 14Q24 5 35 5"/>
+    <circle cx="40" cy="40" r="29" fill="url(#lac)" stroke="#67101d" stroke-width="2.2"/>
+    <path d="M12 43A28 28 0 0 0 66 50 M16 17Q21 11 29 10 M55 11L61 16" fill="none" stroke="#fbaa89" opacity=".74" stroke-width="1.55"/>
+    <circle cx="40" cy="40" r="24" fill="none" stroke="#d88464" stroke-dasharray="1.1 2.3"/>
+    <path fill="#f2ca94" d="M29 26H44V28Q39 28 39 31L38 50Q47 53 50 44L52 44L50 54H27V52Q32 52 33 49L34 32Q34 28 29 28ZM51 21Q51 31 59 32Q52 33 51 43Q50 33 43 32Q50 31 51 21"/>
+   </svg>
+  </div>
+  <h2 id="dear"></h2><p id="bodyText"></p><div id="valediction"></div><p id="seal"></p><p id="byline"></p>
+  <div class="mailCredit">Christmas Nocturne　·　A Living Painting by L</div>
+ </section>
+ </dialog>
+<div id="birdName" hidden><small>THE RETURNING BIRD</small><strong>归鸟</strong>候鸟循着星光飞向远方，<br>也循着灯火找到归途。</div>
+<section id="wish" hidden>
+ <section id="verse">
+  <div class="eyebrow">THE MIDNIGHT MIRACLE</div><div class="cn">午夜奇迹</div>
+  <div id="poem"></div><div id="translation"></div>
+  <div class="signature">Christmas <i>Nocturne</i><span>A Living Painting by L</span></div>
+ </section>
+ <div id="vellum"><em id="wishTitle"></em><h2 id="recipient"></h2><p id="words"></p>
+ <div id="signed"></div><div class="credit">✧　来客寄语　·　明文信笺　✧</div></div>
+ <button id="relay" hidden>也为某个人写一封</button><button id="editWish">继续写</button><button id="sendGlass" hidden>复制祝福链接</button>
+ <div id="receipt" role="status"></div><input id="backupURL" aria-label="手动复制链接" readonly hidden><button id="replay" hidden>再看一次</button><button id="linger" hidden>留在星空</button><button id="resume">返回冬夜</button>
+</section></body></html>
